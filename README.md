@@ -20,15 +20,22 @@ A second agent is trained with random noise (level drawn between 0 and 0.3 each 
 
 The noise-trained agent is clearly more robust at moderate noise (roughly 440 vs 230 reward at a noise level of 0.2) at a small cost in clean conditions (roughly 490 vs 500). Both agents fail at a noise level of 1.0.
 
+**3. `rl_adversarial_experiment.py`: random vs adversarial perturbation**
+Both agents are tested with random perturbations (plus or minus eps on each observation value) and with an FGSM adversarial attack of the same size.
+
+![Experiment 3](adversarial_robustness.png)
+
+The adversarial attack is far more damaging than random perturbation of the same size. The noise-trained agent holds up against random perturbation but collapses under FGSM from eps = 0.1, so training on random noise gives a false sense of security.
+
 ## Limitations
 
-- One small environment, and only 3 seeds in Experiment 2.
-- The noise is random, not adversarial. Targeted perturbations could break the agent at much smaller magnitudes.
-- Noise levels are not normalized to the scale of each observation dimension.
+- One small environment, and only a few seeds and test episodes.
+- FGSM is a single-step attack. Stronger attacks were not tested.
+- Perturbation sizes are not normalized to the scale of each observation dimension.
 
 ## Next steps
 
-- Test a gradient-based adversarial perturbation against both agents.
+- Train against adversarial perturbations (a minimax / game-theoretic setup) and re-test.
 - Try a more complex environment and more seeds.
 
 ## Run it
@@ -37,6 +44,7 @@ The noise-trained agent is clearly more robust at moderate noise (roughly 440 vs
 pip install gymnasium stable-baselines3 matplotlib
 python rl_noise_experiment.py
 python rl_noise_comparison.py
+python rl_adversarial_experiment.py
 ```
 
 Each script saves its plot as a PNG in the working directory.
